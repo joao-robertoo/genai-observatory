@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q001",
+    "category": "troca",
+    "question": "Quero trocar meu produto, como faço?",
+    "expected_answer": "Para realizar uma troca, entre em contato conosco informando o número do pedido e o motivo da troca. Você pode fazer isso pelo chat, email ou telefone. Enviaremos uma etiqueta de devolução e após recebermos o produto, enviaremos o novo item.",
+    "tags": ["troca", "produto", "processo"]
+  },
+  {
+    "id": "q002",
+    "category": "troca",
+    "question": "Qual é o prazo para solicitar uma troca?",
+    "expected_answer": "Você pode solicitar uma troca em até 30 dias após a entrega do produto. A troca é válida para produtos sem uso, com embalagem original intacta e com todos os acessórios inclusos.",
+    "tags": ["troca", "prazo", "política"]
+  },
+  {
+    "id": "q003",
+    "category": "prazo_entrega",
+    "question": "Quanto tempo leva para meu pedido chegar?",
+    "expected_answer": "O tempo de entrega varia de 3 a 10 dias úteis dependendo da região. Pedidos para regiões metropolitanas levam em média 3-5 dias, enquanto regiões do interior podem levar até 10 dias úteis.",
+    "tags": ["prazo", "entrega", "logística"]
+  },
+  {
+    "id": "q004",
+    "category": "prazo_entrega",
+    "question": "Como faço para rastrear o prazo de entrega?",
+    "expected_answer": "Após o seu pedido ser processado, você receberá um código de rastreamento por email. Você pode acompanhar em tempo real o status da sua entrega no nosso site ou app, inserindo o código de rastreamento.",
+    "tags": ["prazo", "rastreamento", "entrega"]
+  },
+  {
+    "id": "q005",
+    "category": "cancelamento",
+    "question": "Como cancelo meu pedido?",
+    "expected_answer": "Você pode cancelar seu pedido enquanto ele estiver em processamento. Acesse sua conta, vá para 'Meus Pedidos' e clique em 'Cancelar'. Se o pedido já foi despachado, você pode solicitar cancelamento após a entrega. Reembolsos são processados em até 5 dias úteis.",
+    "tags": ["cancelamento", "pedido", "processo"]
+  },
+  {
+    "id": "q006",
+    "category": "cancelamento",
+    "question": "Qual é a política de cancelamento de pedidos?",
+    "expected_answer": "Você pode cancelar gratuitamente até 24 horas após a compra. Após esse período, pode haver taxa de processamento. Cancelamentos após o despacho do produto resultarão em reembolso após recebimento e verificação do item.",
+    "tags": ["cancelamento", "política", "reembolso"]
+  },
+  {
+    "id": "q007",
+    "category": "rastreamento",
+    "question": "Como faço para rastrear meu pedido?",
+    "expected_answer": "Você pode rastrear seu pedido de três formas: 1) Acessando sua conta no site e clicando em 'Rastrear Pedido', 2) Usando o código de rastreamento recebido por email no site da transportadora, 3) Clicando no link de rastreamento direto enviado por email.",
+    "tags": ["rastreamento", "pedido", "logística"]
+  },
+  {
+    "id": "q008",
+    "category": "rastreamento",
+    "question": "Meu pedido parou de ser rastreado, o que fazer?",
+    "expected_answer": "Se o rastreamento não foi atualizado por mais de 24 horas, verifique se há alertas de problemas no site da transportadora. Caso o produto esteja atrasado, entre em contato conosco fornecendo o número do pedido para investigarmos com a transportadora.",
+    "tags": ["rastreamento", "problema", "suporte"]
+  },
+  {
+    "id": "q009",
+    "category": "pagamento",
+    "question": "Quais são as formas de pagamento aceitas?",
+    "expected_answer": "Aceitamos cartão de crédito (Visa, Mastercard, ELO), cartão de débito, PIX, boleto bancário e também oferecemos parcelamento em até 12x sem juros para compras acima de R$100.",
+    "tags": ["pagamento", "métodos", "formas"]
+  },
+  {
+    "id": "q010",
+    "category": "pagamento",
+    "question": "Como funciona o parcelamento no cartão?",
+    "expected_answer": "Oferecemos parcelamento sem juros em até 12 vezes para compras acima de R$100. Cada parcela deve ser de no mínimo R$20. O parcelamento é disponível em todos os cartões de crédito aceitos. Juros são cobrados apenas em parcelas acima de 12x.",
+    "tags": ["pagamento", "parcelamento", "crédito"]
+  }
+]

@@ -1,0 +1,30 @@
+# Variaveis de ambiente - NUNCA sobe isso para o GitHub
+.env
+
+# Ambiente virtual Python
+venv/
+.venv/
+
+# Banco de dados local
+data/observatory.db
+mlflow.db
+mlruns/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Cache HuggingFace (modelos pesados)
+.cache/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
