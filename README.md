@@ -225,4 +225,17 @@ Pull requests são bem-vindos. Para mudanças maiores, abra uma issue primeiro p
 
 ---
 
+
+## 👨‍💻 Autor
+
+**João Roberto** — Desenvolvedor Web & AI Specialist
+
+Construo agentes de IA, automações com WhatsApp e sites premium para pequenas empresas.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-João_Roberto-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/joaorobertoo)
+[![Instagram](https://img.shields.io/badge/Instagram-@jrdev.ia-E4405F?style=flat&logo=instagram)](https://instagram.com/jrdev.ia)
+[![Portfolio](https://img.shields.io/badge/Portfolio-joaoroberto.vercel.app-000?style=flat&logo=vercel)](https://joaoroberto.vercel.app)
+
+---
+
 *Construído com Python · Groq · Streamlit · MLflow · sentence-transformers*
