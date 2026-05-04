@@ -234,7 +234,7 @@ Construo agentes de IA, automações com WhatsApp e sites premium para pequenas 
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-João_Roberto-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/joaorobertoo)
 [![Instagram](https://img.shields.io/badge/Instagram-@jrdev.ia-E4405F?style=flat&logo=instagram)](https://instagram.com/jrdev.ia)
-[![Portfolio](https://img.shields.io/badge/Portfolio-joaoroberto.vercel.app-000?style=flat&logo=vercel)](https://joaoroberto.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-portifolio--nu--ruddy--64.vercel.app-000?style=flat&logo=vercel)](https://portifolio-nu-ruddy-64.vercel.app)
 
 ---
 
