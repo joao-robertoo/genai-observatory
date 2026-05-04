@@ -1,8 +1,0 @@
-groq
-sentence-transformers
-rouge-score
-streamlit
-plotly
-mlflow
-pandas
-python-dotenv

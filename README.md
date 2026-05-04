@@ -1,152 +1,163 @@
 # 🔭 GenAI Observatory
 
-> *"Qualquer pessoa sabe construir um chatbot. Poucos sabem garantir que ele continua funcionando bem depois de lançado."*
+### *Quando construir um agente de IA não é suficiente — você precisa garantir que ele continue funcionando bem.*
 
-**Plataforma completa de avaliação, monitoramento e observabilidade para agentes de IA Generativa.**
+<br>
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://python.org)
-[![Groq](https://img.shields.io/badge/LLM-Groq%20%2F%20Llama%203.1-orange)](https://groq.com)
-[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red)](https://streamlit.io)
-[![MLflow](https://img.shields.io/badge/MLOps-MLflow-lightblue)](https://mlflow.org)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+> **"Qualquer dev faz um chatbot. Poucos sabem dizer se ele ainda está funcionando corretamente amanhã."**
 
----
+<br>
 
-## O Problema
-
-Você lançou um agente de IA. Ele responde bem no primeiro dia.
-
-Mas com o tempo surgem as perguntas inevitáveis:
-
-- *Será que ele ainda está respondendo bem?*
-- *Qual categoria de perguntas ele responde pior?*
-- *Houve degradação na qualidade das respostas essa semana?*
-
-Sem um sistema de avaliação, você nunca vai saber — a não ser lendo milhares de conversas manualmente.
-
-**O GenAI Observatory resolve exatamente isso.**
+🔗 **[Demo ao vivo →](#)** | 📊 **[Dashboard →](#)** | 🧪 **[MLflow →](#)**
 
 ---
 
-## O que é
+## ⚡ O Problema
 
-Um sistema completo que **fiscaliza agentes de IA automaticamente**, medindo a qualidade das respostas com três metodologias diferentes, detectando degradação ao longo do tempo e exibindo tudo em um painel visual profissional.
+Você lança um agente de IA. Ele responde bem no primeiro dia.
 
-É o tipo de sistema que empresas como Google, Meta e EY usam internamente para garantir que seus modelos de IA continuam funcionando bem em produção.
+Mas e na semana que vem? No mês que vem?
+
+Como você sabe se ele ainda está respondendo corretamente? Se ele está piorando em alguma categoria específica? Se a qualidade das respostas caiu de forma silenciosa?
+
+**A resposta honesta: sem um sistema de avaliação, você não sabe.**
+
+O GenAI Observatory resolve exatamente isso.
 
 ---
 
-## Arquitetura
+## 🧠 O que é isso?
+
+Uma **plataforma completa de avaliação, monitoramento e observabilidade** para agentes de IA Generativa — construída do zero em Python puro.
+
+O sistema fiscaliza automaticamente um agente conversacional, mede a qualidade das respostas com 3 métricas diferentes, detecta degradação ao longo do tempo e exibe tudo em um painel visual profissional.
 
 ```
-┌─────────────────────────────────────────────────────┐
-│  AGENTE (Jhon)                                      │
-│  Llama 3.1 via Groq · responde perguntas            │
-└────────────────────┬────────────────────────────────┘
-                     │ cada resposta capturada
+┌─────────────────────────────────────────────────┐
+│  AGENTE JHON (Llama 3.1 via Groq)               │
+│  Recebe perguntas → Gera respostas              │
+└────────────────────┬────────────────────────────┘
+                     │ cada resposta é capturada
                      ▼
-┌─────────────────────────────────────────────────────┐
-│  PIPELINE DE AVALIAÇÃO (Python)                     │
-│  • ROUGE Score — compara palavras usadas            │
-│  • Similaridade Semântica — compara o significado   │
-│  • LLM-as-Judge — outro modelo avalia a resposta    │
-│  • Score Final — média das 3 métricas               │
-└────────────────────┬────────────────────────────────┘
-                     │ resultados persistidos
+┌─────────────────────────────────────────────────┐
+│  PIPELINE DE AVALIAÇÃO                          │
+│  • ROUGE Score     — compara palavras           │
+│  • Similaridade Semântica — compara significado │
+│  • LLM-as-Judge    — outro modelo avalia        │
+│  • Score Final     — média das 3 métricas       │
+└────────────────────┬────────────────────────────┘
+                     │ salva no banco SQLite
                      ▼
-┌─────────────────────────────────────────────────────┐
-│  BANCO DE DADOS (SQLite)                            │
-│  histórico completo de todas as avaliações          │
-└────────────────────┬────────────────────────────────┘
+┌─────────────────────────────────────────────────┐
+│  DRIFT DETECTOR                                 │
+│  Compara médias antigas vs recentes             │
+│  Dispara alerta se qualidade cair               │
+└────────────────────┬────────────────────────────┘
                      │
-          ┌──────────┴──────────┐
-          ▼                     ▼
-┌─────────────────┐   ┌──────────────────────┐
-│  DRIFT DETECTOR │   │  DASHBOARD Streamlit  │
-│  detecta se o   │   │  gráficos · alertas   │
-│  agente piorou  │   │  histórico · análise  │
-└─────────────────┘   └──────────────────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │  MLFLOW TRACKING    │
-                    │  experimentos ·     │
-                    │  métricas · params  │
-                    └─────────────────────┘
+                     ▼
+┌─────────────────────────────────────────────────┐
+│  DASHBOARD STREAMLIT + MLFLOW                   │
+│  Gráficos, alertas, histórico, experimentos     │
+└─────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Funcionalidades
+## 🎯 Funcionalidades
 
-### ✅ Golden Dataset
-10 perguntas de e-commerce em 5 categorias (troca, prazo, cancelamento, rastreamento, pagamento), cada uma com a resposta ideal de referência.
+### 📋 Golden Dataset
+10 perguntas de atendimento ao cliente com respostas esperadas definidas — a base de verdade do sistema de avaliação.
 
-### ✅ Pipeline de Avaliação com 3 Métricas
-- **ROUGE-L** — mede sobreposição de palavras entre resposta real e esperada
-- **Similaridade Semântica** — usa `sentence-transformers` para medir se o *significado* é equivalente
-- **LLM-as-Judge** — um segundo modelo de linguagem avalia a resposta como BOA, PARCIAL ou RUIM e dá uma nota
+### 📐 Pipeline de Avaliação com 3 Métricas
+- **ROUGE-L** — mede sobreposição de palavras entre resposta esperada e real
+- **Similaridade Semântica** — usa `sentence-transformers` para medir se o *significado* está correto, mesmo com palavras diferentes
+- **LLM-as-Judge** — um segundo modelo de linguagem lê as duas respostas e emite um veredito: `BOA`, `PARCIAL` ou `RUIM`
 
-### ✅ Drift Detection
-Compara a média de qualidade das últimas avaliações com o histórico geral. Se a diferença ultrapassar o threshold configurável, o sistema emite alerta de degradação por categoria.
+### 📉 Drift Detection
+Compara a média de qualidade das últimas avaliações com o histórico completo. Se a diferença ultrapassar o threshold definido, o status muda para `DRIFT_DETECTADO`.
 
-### ✅ Dashboard Streamlit
-Painel visual completo com:
-- Métricas de resumo em tempo real
-- Gráfico de barras de score por categoria (escala de cor verde→vermelho)
-- Pizza de distribuição de verdicts
-- Evolução do score ao longo do tempo com linha de média
-- Histórico completo filtrável
-- Detalhes de cada avaliação individual
+### 📊 Dashboard Visual
+Painel interativo com Streamlit mostrando:
+- Score geral e por categoria
+- Distribuição de verdicts
+- Evolução do score ao longo do tempo
+- Histórico completo de avaliações
+- Detalhes de cada resposta individual
 
-### ✅ MLflow Tracking
-Cada rodada de avaliação é registrada como um experimento com todas as métricas, permitindo comparar diferentes versões do agente, prompts ou modelos ao longo do tempo.
-
----
-
-## Stack
-
-| Camada | Tecnologia | Função |
-|--------|-----------|--------|
-| Linguagem | Python 3.11 | Base do projeto |
-| LLM | Groq / Llama 3.1 | Agente + juiz avaliador |
-| Avaliação | sentence-transformers, rouge-score | Métricas de qualidade |
-| Banco | SQLite | Persistência do histórico |
-| Dashboard | Streamlit + Plotly | Visualização |
-| MLOps | MLflow | Tracking de experimentos |
-| Deploy | Streamlit Cloud / Render | Produção gratuita |
-
-**Custo de operação: R$ 0,00** — stack 100% gratuita.
+### 🧪 MLflow Tracking
+Cada rodada de avaliação gera um experimento rastreável no MLflow com todas as métricas, parâmetros e configurações do modelo.
 
 ---
 
-## Início Rápido
+## 🛠️ Stack Técnica
 
-### 1. Clone o repositório
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | Python 3.11 |
+| LLM (Agente) | Groq API + Llama 3.1 8B Instant |
+| LLM (Judge) | Groq API + Llama 3.1 8B Instant |
+| Avaliação | sentence-transformers + rouge-score |
+| Banco de dados | SQLite |
+| Dashboard | Streamlit + Plotly |
+| MLOps | MLflow |
+| Deploy | Vercel / Railway (em breve) |
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+genai-observatory/
+│
+├── data/
+│   └── golden_dataset.json      # 10 perguntas com respostas esperadas
+│
+├── evaluator/
+│   ├── agent_caller.py          # Comunicação com o agente via Groq
+│   ├── evaluator.py             # Pipeline de avaliação com 3 métricas
+│   ├── drift_detector.py        # Detecção de degradação de qualidade
+│   └── mlflow_tracker.py        # Registro de experimentos no MLflow
+│
+├── database/
+│   └── db.py                    # Persistência em SQLite
+│
+├── dashboard/
+│   └── app.py                   # Interface visual com Streamlit
+│
+├── .env.example                 # Template de variáveis de ambiente
+├── requirements.txt             # Dependências Python
+└── README.md
+```
+
+---
+
+## 🚀 Como rodar localmente
+
+### Pré-requisitos
+- Python 3.11+
+- Conta na [Groq Console](https://console.groq.com) com API Key
+
+### Instalação
 
 ```bash
-git clone https://github.com/seu-usuario/genai-observatory.git
+# 1. Clone o repositório
+git clone https://github.com/joao-robertoo/genai-observatory.git
 cd genai-observatory
-```
 
-### 2. Configure o ambiente
-
-```bash
+# 2. Crie o ambiente virtual
 python -m venv venv
-venv\Scripts\activate.bat       # Windows
-# source venv/bin/activate      # Linux/Mac
+venv\Scripts\activate.bat  # Windows
+# source venv/bin/activate  # Linux/Mac
 
+# 3. Instale as dependências
 pip install -r requirements.txt
-```
 
-### 3. Configure sua chave de API
-
-```bash
+# 4. Configure as variáveis de ambiente
 cp .env.example .env
-# Edite o .env e coloque sua GROQ_API_KEY (gratuita em console.groq.com)
+# Edite o .env e adicione sua GROQ_API_KEY
 ```
 
-### 4. Execute
+### Execução
 
 ```bash
 # Rodar avaliação completa
@@ -155,87 +166,68 @@ python evaluator/evaluator.py
 # Abrir dashboard
 streamlit run dashboard/app.py
 
-# Registrar métricas no MLflow
-python evaluator/mlflow_tracker.py
+# Ver drift
+python evaluator/drift_detector.py
+
+# Abrir MLflow
 mlflow ui
 ```
 
-Ou simplesmente: **duplo clique em `iniciar.bat`** (Windows).
+---
+
+## 📊 Resultados do Sistema
+
+Rodada de avaliação com o agente Jhon (Llama 3.1 8B):
+
+| Categoria | Score |
+|---|---|
+| Cancelamento | 59.57% |
+| Pagamento | 56.45% |
+| Troca | 57.56% |
+| Rastreamento | 53.59% |
+| Prazo de Entrega | 52.45% |
+| **Média Geral** | **55.92%** |
+
+> O sistema identificou automaticamente que "Prazo de Entrega" é a categoria com pior desempenho — informação impossível de obter sem um sistema de avaliação automatizado.
 
 ---
 
-## Estrutura do Projeto
+## 🎯 Conceitos demonstrados
 
-```
-genai-observatory/
-├── data/
-│   └── golden_dataset.json       # 10 perguntas com respostas de referência
-├── evaluator/
-│   ├── agent_caller.py           # Interface com o agente Groq
-│   ├── evaluator.py              # Pipeline de avaliação (3 métricas)
-│   ├── drift_detector.py         # Detecção de degradação
-│   └── mlflow_tracker.py         # Registro de experimentos
-├── database/
-│   └── db.py                     # Persistência SQLite
-├── dashboard/
-│   └── app.py                    # Painel visual Streamlit
-├── iniciar.bat                   # Script de inicialização (Windows)
-├── requirements.txt
-├── .env.example
-└── README.md
-```
+- ✅ Agente conversacional com LLM real em produção
+- ✅ Golden Dataset para avaliação de qualidade
+- ✅ Múltiplas métricas de avaliação (ROUGE, Semântica, LLM-Judge)
+- ✅ Drift Detection — monitoramento de degradação
+- ✅ Pipeline de dados completo com SQLite
+- ✅ Dashboard de observabilidade com Streamlit
+- ✅ MLOps com MLflow tracking
+- ✅ Boas práticas de segurança (API keys protegidas)
 
 ---
 
-## Requisitos Cobertos
+## 🔮 Roadmap
 
-Este projeto foi construído para demonstrar competências em avaliação e observabilidade de sistemas GenAI:
-
-| Competência | Implementação |
-|-------------|--------------|
-| Agentes conversacionais com LLMs | `agent_caller.py` com Llama 3.1 via Groq |
-| Golden Dataset e avaliação de outputs | `golden_dataset.json` + pipeline completo |
-| Métricas de qualidade e viés | ROUGE + Similaridade Semântica + LLM Judge |
-| Drift Detection | `drift_detector.py` com threshold configurável |
-| Monitoramento em produção | Dashboard Streamlit com alertas |
-| MLOps / LLMOps | MLflow tracking de experimentos |
-| Python e pipelines de ML | 100% Python, arquitetura modular |
+- [ ] Deploy em nuvem (Railway / Render)
+- [ ] Alertas por email quando drift for detectado
+- [ ] Suporte a múltiplos agentes simultâneos
+- [ ] Comparação automática entre modelos diferentes
+- [ ] API REST para integração externa
+- [ ] Relatório PDF automático
 
 ---
-
-## Roadmap
-
-- [ ] Suporte a múltiplos modelos para comparação A/B
-- [ ] Alertas via e-mail/Slack ao detectar drift
-- [ ] API REST para integração com outros sistemas
-- [ ] Deploy containerizado com Docker
-- [ ] Expansão do golden dataset com 100+ perguntas
-
----
-
-## Contribuindo
-
-Pull requests são bem-vindos. Para mudanças maiores, abra uma issue primeiro para discutir o que você gostaria de mudar.
-
----
-
-## Licença
-
-[MIT](LICENSE)
-
----
-
 
 ## 👨‍💻 Autor
 
 **João Roberto** — Desenvolvedor Web & AI Specialist
 
-Construo agentes de IA, automações com WhatsApp e sites premium para pequenas empresas.
+Construo agentes de IA, automações e sistemas de observabilidade para aplicações de inteligência artificial.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-João_Roberto-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/joaorobertoo)
 [![Instagram](https://img.shields.io/badge/Instagram-@jrdev.ia-E4405F?style=flat&logo=instagram)](https://instagram.com/jrdev.ia)
-[![Portfolio](https://img.shields.io/badge/Portfolio-portifolio--nu--ruddy--64.vercel.app-000?style=flat&logo=vercel)](https://portifolio-nu-ruddy-64.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-joao--robertoo-181717?style=flat&logo=github)](https://github.com/joao-robertoo)
 
 ---
 
-*Construído com Python · Groq · Streamlit · MLflow · sentence-transformers*
+<p align="center">
+  Construído com 🐍 Python · 🤖 Groq · 📊 Streamlit · 🧪 MLflow · ☕ e muita determinação
+</p>

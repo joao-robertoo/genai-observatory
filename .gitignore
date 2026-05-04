@@ -1,9 +1,11 @@
-# Variaveis de ambiente - NUNCA sobe isso para o GitHub
+# Cole esse conteúdo no arquivo .gitignore na raiz do projeto
+# (renomeie o arquivo para .gitignore sem o .txt)
+
+# Variáveis de ambiente - NUNCA subir pro GitHub
 .env
 
-# Ambiente virtual Python
+# Ambiente virtual
 venv/
-.venv/
 
 # Banco de dados local
 data/observatory.db
@@ -12,19 +14,12 @@ mlruns/
 
 # Cache Python
 __pycache__/
-*.py[cod]
+*.pyc
 *.pyo
 
-# Cache HuggingFace (modelos pesados)
+# Cache do HuggingFace (modelos baixados)
 .cache/
 
 # Arquivos do sistema
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
-
-# IDE
-.vscode/
-.idea/
